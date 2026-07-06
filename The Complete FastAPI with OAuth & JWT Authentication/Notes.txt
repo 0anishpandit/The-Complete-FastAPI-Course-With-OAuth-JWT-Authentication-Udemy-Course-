@@ -1,0 +1,117 @@
+API:----->>>  API stands for Application Programming Interface. It is used for exchanging the information between server and client. It acts as a abstraction layer between the server and the client.
+
+
+RESTFULAPI: A RESTful API is an API that uses HTTP request to GET, PUST , POST and DELETE data.
+REST stands for REpresentational State Transfer. REST is an architectural style for developing web services.
+
+	
+		Request
+Client -------------------------> API  <------------------------> Server <------------------> Database
+       <-------------------------
+		Response
+
+	Representational of resource
+
+TYPES OF API REQUESTS/METHODS
+HTTP GET: Used to retriev resource representation i.e getting data
+HTTP POST: Used to create new resources i.e Posting data
+HTTP PUT: Used to updating existing resources i.e. Edititng data
+HTTP DELETE: Used to delete resources i.e Deleting data
+
+
+How an API requet look like ?
+site-address/movies
+site-address/movies/spiderman
+
+How API response look like ?
+-it always return in json format
+{
+"name":"spiderman",
+"duration": 1.6,
+"releaseDate": "2014-06-25T00:00:00:000Z",
+"rating": 4.5
+}
+
+ 
+FASTAPI:
+A Python Framework to build APIs.
+It is fast as it supports async programming.
+It was lunched in 20018, hence relatively new.
+You need to use Python 3.6 and above to use Fast API.
+Its speed is on par with NodeJS and GO , better than Django.
+Validates developers data types even in a deeply nested JSON request.
+While creating a schema for your API, you can also define the datatypes of every field.
+Can build GrpahQL API().
+Builds on standards like JSON(JavaScript Object Notation), OAuth and Open API.
+Can be used to create a production ready APIs which could be deployed instantly.
+Provides interactive, automatic documentation.
+
+UVICORM:
+
+[ User ]  <--->  [ Uvicorn (The Driver) ]  <--->  [ Your Python Code ]
+
+Think of Uvicorn as a fast, high-tech delivery driver for your Python website.
+When a user clicks a link on your site, Uvicorn takes that request, hands it to your Python code (like FastAPI), grabs the response, and rushes it back to the user.
+
+Why People Use It?
+It is super fast: It uses specialized code to handle thousands of requests at the same time without breaking a sweat.
+It handles live data: It supports modern web features like chat rooms or live notifications (WebSockets).
+It helps developers: It can automatically refresh your website every time you save changes to your code.
+
+How to INSTALL a FASTAPI & UVICORN?
+--> create a folder > cmd  
+--> Install Virtual Environment (pip install virtualenv) > virtualenv environment_name > Move to environment(cd environment_name) > Activate the environment(cd script > activate)
+--> Get back to Previous api director after activation > cd ..
+--> Installling FASTAPI (pip install fastapi)> install server also for the viewing FASTAPI (pip install uvicorn)
+
+
+
+
+==============================================================================================================================================================================================================================================================================================================================================
+API Making:-
+
+Library: A big collection of pre-written code that you download to solve a specific problem. ANALOGY: The Star Wars Lego Box : The whole package you buy at the store. It has everything you need to build the project.
+
+Module: A single Python file (.py) inside the library. It groups similar code together so it stays organized. ANALOGY: The Plastic Bags Inside : Bag #1 builds characters. Bag #2 builds ships. It groups similar parts together.
+
+Class : A specific blueprint written inside a module. It defines the rules, shape, and features of an object, but it isn't the object itself yet. ANALOGY: The Instruction Manual: The step-by-step blueprint on page 5 showing how to assemble a Stormtrooper.
+
+Instance: The real, live object created inside the computer's memory using the class blueprint. ANALOGY: The Actual Stormtrooper: The plastic toy you put on your desk. You can use the manual to build 50 of them.
+
+Function: A standard, reusable block of Python code designed to perform a specific task when called. SYNTAX:  Defined using the def (or async def) keyword. 
+		def calculate_total(price, tax):
+		    return price + tax
+
+
+Decorater: A Python feature that allows you to modify, enhance, or extend the behavior of a function without changing its actual code. Syntax: It uses the @ symbol placed directly above a function. EXAMPLE: @my_logging_decorator
+
+Path Operation Decorator: In FastAPI, this is the specific decorator that tells your application which HTTP method (GET, POST, etc.) and URL path trigger a function. @app.get("/users/{user_id}")  
+
+Path Operation Function: This is the regular Python function that sits directly underneath your Path Operation Decorator. It executes every time someone visits that specific URL path. Syntax: Can be a regular function (def) or an asynchronous function (async def). It handles inputs (query/path parameters) and returns the API response (usually a dictionary/JSON).
+
+PATH PARAMETER: A path parameter is a variable part of a URL path used to identify a specific resources. It is directly built in a URL itself. id here is a path parameter
+	SYNTAX RULES::	
+		IN THE DECORATOR: Enclosed in curly braces{} , EXAMPLE: @app.get('/property/{id})
+		IN THE FUNCTION: Declared as an argument with matching name , EXAMPLE: def property(id):
+											return {f"This is a properrty page {id} ."}
+
+PATH PARAMETER WITH DATATYPE: Adding a Type Hint to your path parameter forces FastAPI to automatically validate data, convert types, and update your documentation. Syntax Rule: In the function argument, add a colon (:) after the parameter name, followed by the Python data type (like int, str, float, or bool).
+							EXAMPLE:@app.get('/property/{id}')
+								def get_property(id: int):  # <-- Added ': int' type hint
+    									return {"message": f"This is a property page for ID {id}."}
+
+Routes: A Route (also known as an Endpoint) is the full combination of a specific URL path and an HTTP method that your API exposes to clients. PARTS OF ROUTE: 1. The Base URL
+																				2. The Path
+																				3. The HTTP Method
+																				4. The Handler
+
+Order of Routes: In FastAPI, the order of your routes matters immensely.FastAPI reads and evaluates routes sequentially from top to bottom. It matches the incoming request to the very first route that fits the path pattern.	
+		 The Dynamic Trap (The Problem): If you place a route with a dynamic Path Parameter above a fixed static route, the static route will never be reached. 
+		 The Golden Rule (The Solution): Always place your fixed static routes above dynamic path parameter routes.							
+
+Query Parameter:A query parameter is a set of key-value pairs appended to the end of a URL. It starts with a question mark (?) and is used to pass data to the server. EXAMPLE: http://127.0.0.1:8000/id?id=25
+																						@app.get('/id')
+																						def id(query):
+    																							return {f"This is a query parameter {query}"}
+
+
